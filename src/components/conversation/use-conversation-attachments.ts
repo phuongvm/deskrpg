@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ConversationRef, FileView } from "@/lib/conversation-attachments/types";
 import { validateOriginalFile } from "@/lib/conversation-attachments/policy";
+import { createUuid } from "@/lib/uuid";
 
 export type AttachmentSendPayload = {
   attachmentIds: string[];
@@ -133,7 +134,7 @@ export function useConversationAttachments({
           return;
         }
       }
-      const entries = selected.map((file) => ({ file, id: crypto.randomUUID() }));
+      const entries = selected.map((file) => ({ file, id: createUuid() }));
       setSelected((previous) => [...previous, ...entries.map((e) => e.id)]);
       await Promise.all(entries.map((e) => uploadOne(e.file, e.id)));
     },

@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 
 import { useT } from "@/lib/i18n";
+import { createUuid } from "@/lib/uuid";
 
 import type { BoardNpc } from "./kanban-view-model";
 
@@ -23,7 +24,7 @@ const FIELD = "w-full rounded-md border border-border bg-surface px-2 py-1.5 tex
 const LABEL = "block text-[11px] font-semibold text-text-secondary mb-1";
 
 const newRow = (npcId: string): WorkerRow => ({
-  key: crypto.randomUUID(),
+  key: createUuid(),
   npcId,
   title: "",
 });
@@ -66,7 +67,7 @@ export default function SwarmDialog({
   const reviewerOptions = npcs.filter((npc) => !rows.some((r) => r.npcId === npc.npcId));
 
   // Creating a new one on every submit would make a retry create a new swarm. Use one for the dialog's lifetime.
-  const idempotencyKey = useMemo(() => crypto.randomUUID(), []);
+  const idempotencyKey = useMemo(() => createUuid(), []);
 
   // A client validation error shows before a server failure — starting a new submit clears both
   // (the caller clears submitError, and validationError is cleared here).

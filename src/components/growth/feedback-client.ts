@@ -1,4 +1,5 @@
 import { BUG_REPORT_BASE_URL } from "@/lib/app-meta";
+import { createUuid } from "@/lib/uuid";
 
 export const DEFAULT_FEEDBACK_URL = "https://feedback.deskrpg.com";
 const INSTALL_ID_KEY = "deskrpg.feedback.installId";
@@ -16,7 +17,7 @@ export function getInstallId(storage: Storage | null): string | null {
     if (!storage) return null;
     let id = storage.getItem(INSTALL_ID_KEY);
     if (!id) {
-      id = crypto.randomUUID();
+      id = createUuid();
       storage.setItem(INSTALL_ID_KEY, id);
     }
     return id;

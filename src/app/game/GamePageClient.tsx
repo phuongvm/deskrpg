@@ -3,6 +3,7 @@ import type { AttachmentSendPayload } from "@/components/conversation/use-conver
 
 import SocketConnectionNotice from "@/components/SocketConnectionNotice";
 import { APP_VERSION, LICENSE_URL, REPO_URL } from "@/lib/app-meta";
+import { createUuid } from "@/lib/uuid";
 import { GrowthStarButton } from "@/components/growth/GrowthStarButton";
 import { UpdateNoticeModal } from "@/components/growth/UpdateNoticeModal";
 import { useAppMeta } from "@/components/growth/use-app-meta";
@@ -1639,7 +1640,7 @@ function GamePageInner({ onFatal }: GamePageClientProps) {
         files && files.length > 0
           ? `${sentLine}\n📎 ${files.map((f) => f.name).join(", ")}`
           : sentLine;
-      const sourceMessageId = crypto.randomUUID();
+      const sourceMessageId = createUuid();
       setNpcMessages((prev) => [
         ...prev,
         { id: sourceMessageId, role: "player", content: displayMessage },
@@ -1757,7 +1758,7 @@ function GamePageInner({ onFatal }: GamePageClientProps) {
     (name: string, npcIds: string[], userIds: string[]) => {
       if (!socket || !socket.connected || !channelId) return;
       // When the server returns `room:created`, this ticket is the only basis for telling "the one I created".
-      const requestId = crypto.randomUUID();
+      const requestId = createUuid();
       pendingCreateRef.current = requestId;
       socket.emit("room:create", { channelId, name, npcIds, userIds, requestId });
     },

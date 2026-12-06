@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } f
 import { ChevronDown, ChevronRight, Paperclip, Pencil, X } from "lucide-react";
 
 import { useLocale, useT } from "@/lib/i18n";
+import { createUuid } from "@/lib/uuid";
 import {
   KANBAN_TASK_STATUSES,
   type KanbanTask,
@@ -464,7 +465,7 @@ export default function TaskDrawer({
                         return;
                       }
                       if (approvalAttempt.current?.submission !== submission)
-                        approvalAttempt.current = { submission, request: crypto.randomUUID() };
+                        approvalAttempt.current = { submission, request: createUuid() };
                       void act("approve", {
                         submission_id: submission,
                         request_id: approvalAttempt.current.request,

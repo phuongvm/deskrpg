@@ -3,6 +3,7 @@ import { useRef, useEffect } from "react";
 import { useAttachmentRequest, type AttachmentRequestView } from "./use-attachment-request";
 import ChatInput, { type ChatInputProps } from "../ChatInput";
 import { useT } from "@/lib/i18n";
+import { createUuid } from "@/lib/uuid";
 import type { ConversationRef } from "@/lib/conversation-attachments/types";
 import AttachmentTray from "./AttachmentTray";
 import {
@@ -125,7 +126,7 @@ export default function ConversationChatInput({
         attachmentCount={attachments.selectedIds.length}
         disabled={props.disabled || attachments.busy}
         onSend={(message, _files, skills) => {
-          const requestId = crypto.randomUUID();
+          const requestId = createUuid();
           if (attachments.selectedIds.length) execution.start(requestId);
           if (conversation && attachments.selectedIds.length) {
             onSend(message, undefined, skills, {
