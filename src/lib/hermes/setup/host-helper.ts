@@ -650,7 +650,7 @@ def model_state(cfg, home):
 RESERVED = {'hermes','test','tmp','root','sudo'}
 # Excluded from names the wizard can newly create or issue keys for. 'default' is handled by configure.
 RESERVED_PROFILE = RESERVED | {'default'}
-PIN = '735b954e9d28c4394c77527bff735802d2e68ceb'
+PIN = '4bbd06d05dedb3f97dc6ce2c30c530b50eae8bb1'
 PLUGIN_VERSION = '0.32.0'
 HERMES_MIN = '0.21.1'
 SOURCE = 'https://github.com/phuongvm/deskrpg-hermes-plugin'
