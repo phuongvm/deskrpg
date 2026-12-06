@@ -7,6 +7,21 @@ import path from "node:path";
 import { HOST_HELPER } from "./host-helper";
 import { PLUGIN_PIN, PLUGIN_PIN_SHORT, PLUGIN_VERSION } from "./pin";
 
+const FORK = "https://github.com/phuongvm/deskrpg-hermes-plugin";
+
+test("the application installs the verified fork plugin source", () => {
+  assert.ok(HOST_HELPER.includes(`SOURCE = '${FORK}'`));
+  for (const file of [
+    "docker-compose.yml",
+    "docker/docker-compose.hermes.yml",
+    "deploy/office/cont-init.d/03-deskrpg-setup",
+    "src/lib/hermes/plugin-install-command.ts",
+  ]) {
+    const root = path.resolve(import.meta.dirname, "../../../..");
+    assert.ok(readFileSync(path.join(root, file), "utf8").includes(FORK), file);
+  }
+});
+
 test("the host script's pinned commit matches the constant the UI reads", () => {
   // If the two diverge, the UI points to the old commit while actually installing something else.
   assert.ok(HOST_HELPER.includes(`PIN = '${PLUGIN_PIN}'`), "host-helper 의 PIN 이 다르다");

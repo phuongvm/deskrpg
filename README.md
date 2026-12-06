@@ -287,7 +287,7 @@ Conversations work without it. Kanban boards, the event stream and cron need
 [`deskrpg-hermes-plugin`](https://github.com/dandacompany/deskrpg-hermes-plugin) on the gateway host:
 
 ```bash
-hermes plugins install https://github.com/dandacompany/deskrpg-hermes-plugin --ref 45caa875f2059152188eca515778e8af2a9c08ae
+hermes plugins install https://github.com/phuongvm/deskrpg-hermes-plugin --ref bc1b9f181a5544de2d4e1499e8e32012ac62cf24
 hermes plugins enable deskrpg
 # restart the gateway — routes are attached only at startup
 ```
@@ -303,7 +303,7 @@ keeps running. Replace it in this order:
 
 ```bash
 hermes plugins disable deskrpg
-hermes plugins install https://github.com/dandacompany/deskrpg-hermes-plugin --ref 45caa875f2059152188eca515778e8af2a9c08ae --force
+hermes plugins install https://github.com/phuongvm/deskrpg-hermes-plugin --ref bc1b9f181a5544de2d4e1499e8e32012ac62cf24 --force
 hermes plugins enable deskrpg
 hermes gateway restart
 ```

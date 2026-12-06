@@ -78,7 +78,7 @@ function execute(script: string, box: ReturnType<typeof sandbox>): Run {
 
 function composeRunner(file: string): Runner {
   const text = readFileSync(path.join(ROOT, file), "utf8");
-  const start = text.indexOf("        u=https://github.com/dandacompany/deskrpg-hermes-plugin");
+  const start = text.indexOf("        u=https://github.com/phuongvm/deskrpg-hermes-plugin");
   const end = text.indexOf("\n\n", start);
   assert.ok(start > 0 && end > start, `${file} has no plugin install block`);
   const block = text
@@ -117,7 +117,7 @@ function officeRunner(): Runner {
       "set -e",
       'log() { echo "$*"; }',
       `HERMES_HOME="${path.dirname(path.dirname(box.pluginDir))}"`,
-      'PLUGIN_SOURCE="https://github.com/dandacompany/deskrpg-hermes-plugin"',
+      'PLUGIN_SOURCE="https://github.com/phuongvm/deskrpg-hermes-plugin"',
     ].join("\n");
     return execute(`${prelude}\n${block}`, box);
   };

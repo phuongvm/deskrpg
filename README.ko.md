@@ -287,7 +287,7 @@ DeskRPG에 연결하는 절차는 네 단계입니다.
 [`deskrpg-hermes-plugin`](https://github.com/dandacompany/deskrpg-hermes-plugin) 이 필요합니다.
 
 ```bash
-hermes plugins install https://github.com/dandacompany/deskrpg-hermes-plugin --ref 45caa875f2059152188eca515778e8af2a9c08ae
+hermes plugins install https://github.com/phuongvm/deskrpg-hermes-plugin --ref bc1b9f181a5544de2d4e1499e8e32012ac62cf24
 hermes plugins enable deskrpg
 # 게이트웨이 재시작 — 라우트는 기동할 때만 붙습니다
 ```
@@ -302,7 +302,7 @@ DeskRPG는 플러그인이 없거나 낡았다고 판단하면 보드·일정 �
 
 ```bash
 hermes plugins disable deskrpg
-hermes plugins install https://github.com/dandacompany/deskrpg-hermes-plugin --ref 45caa875f2059152188eca515778e8af2a9c08ae --force
+hermes plugins install https://github.com/phuongvm/deskrpg-hermes-plugin --ref bc1b9f181a5544de2d4e1499e8e32012ac62cf24 --force
 hermes plugins enable deskrpg
 hermes gateway restart
 ```

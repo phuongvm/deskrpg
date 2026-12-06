@@ -12,7 +12,7 @@ log() { echo "[deskrpg-setup] $*"; }
 
 HOME_DIR="${DESKRPG_HOME:-/opt/data/deskrpg}"
 HERMES_HOME="${HERMES_HOME:-/opt/data}"
-PLUGIN_SOURCE="https://github.com/dandacompany/deskrpg-hermes-plugin"
+PLUGIN_SOURCE="https://github.com/phuongvm/deskrpg-hermes-plugin"
 
 # ── 1. 최신으로 올리기 ────────────────────────────────────────────────
 case "${DESKRPG_AUTO_UPDATE:-true}" in

@@ -7,7 +7,7 @@ import { PLUGIN_PIN } from "./setup/pin";
  * and now the gateway onboarding guide shows the same command too. Instead of making a third copy,
  * we gather it here — if the repository address changes, there is one place to fix.
  */
-const PLUGIN_REPO_URL = "https://github.com/dandacompany/deskrpg-hermes-plugin";
+const PLUGIN_REPO_URL = "https://github.com/phuongvm/deskrpg-hermes-plugin";
 
 /**
  * Installs the plugin at the commit this app expects, or moves an existing install to it, then restarts

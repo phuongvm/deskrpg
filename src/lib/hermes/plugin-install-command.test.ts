@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { PINNED_PLUGIN_SETUP_COMMAND, PLUGIN_INSTALL_COMMAND } from "./plugin-install-command";
 import { PLUGIN_PIN } from "./setup/pin";
 
-const REPO = "https://github.com/dandacompany/deskrpg-hermes-plugin";
+const REPO = "https://github.com/phuongvm/deskrpg-hermes-plugin";
 
 test("the setup command disables, force-installs the pin, enables, then restarts", () => {
   assert.equal(

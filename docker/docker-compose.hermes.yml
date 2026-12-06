@@ -78,7 +78,7 @@ services:
           printf '%s=%s\n' "$$v" "$$val" >> /tmp/env.next
           cat /tmp/env.next > /opt/data/.env
         done
-        u=https://github.com/dandacompany/deskrpg-hermes-plugin; d=/opt/data/plugins/deskrpg; p="hermes plugins"
+        u=https://github.com/phuongvm/deskrpg-hermes-plugin; d=/opt/data/plugins/deskrpg; p="hermes plugins"
         pin=$$(cat /pin/ref 2>/dev/null || true); h=$$(git -c safe.directory='*' -C $$d rev-parse HEAD 2>/dev/null || true)
         if [ -n "$$pin" ] && [ "$$h" != "$$pin" ]; then
           $$p disable deskrpg || true
